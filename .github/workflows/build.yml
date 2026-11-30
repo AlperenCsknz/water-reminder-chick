@@ -1,0 +1,27 @@
+name: Build IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate project
+        run: brew install xcodegen && xcodegen generate
+      - name: Build (unsigned)
+        run: |
+          xcodebuild -project WaterChick.xcodeproj -scheme WaterChick \
+            -configuration Release -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -40
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/WaterChick.app Payload/
+          zip -qry WaterChick.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WaterChick-ipa
+          path: WaterChick.ipa
