@@ -21,3 +21,16 @@ struct ChickAttributes: ActivityAttributes {
         var mood: Mood
     }
 }
+
+import SwiftUI
+
+/// 32px pixel civciv; .none ile keskin büyür.
+struct ChickImage: View {
+    let mood: Mood
+    var body: some View {
+        Image("chick-\(mood.rawValue)")
+            .resizable()
+            .interpolation(.none)
+            .scaledToFit()
+    }
+}

@@ -26,4 +26,4 @@ Kişisel su hatırlatıcı. iOS 17+, Dynamic Island destekli. Sunucu yok, hesap 
 
 - Island'ı uygulama açılınca başlatır, yaklaşık 8 saat kalır. Sabah uygulamayı bir kez aç.
 - Bildirimde "+ml" ve "Ertele" butonları var. Su eklenince sayaç yeniden başlar.
-- Civciv şimdilik emoji. Pixel görseller gelince `Mood.emoji` yerine `Image`.
+- Civciv 32px pixel art: `python3 tools/chick.py Shared/Assets.xcassets` ile yeniden üretilir.

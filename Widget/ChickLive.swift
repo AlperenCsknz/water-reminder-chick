@@ -12,7 +12,7 @@ struct ChickLive: Widget {
         ActivityConfiguration(for: ChickAttributes.self) { ctx in
             // Kilit ekranı
             HStack(spacing: 12) {
-                Text(ctx.state.mood.emoji).font(.system(size: 40))
+                ChickImage(mood: ctx.state.mood).frame(width: 48, height: 48)
                 VStack(alignment: .leading) {
                     Text("\(ctx.state.total) / \(ctx.state.goal) ml").bold()
                     ProgressView(value: p(ctx.state)).tint(.cyan)
@@ -23,7 +23,7 @@ struct ChickLive: Widget {
         } dynamicIsland: { ctx in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Text(ctx.state.mood.emoji).font(.system(size: 40))
+                    ChickImage(mood: ctx.state.mood).frame(width: 48, height: 48)
                 }
                 DynamicIslandExpandedRegion(.trailing) { AddButton() }
                 DynamicIslandExpandedRegion(.bottom) {
@@ -33,11 +33,11 @@ struct ChickLive: Widget {
                     .tint(.cyan)
                 }
             } compactLeading: {
-                Text(ctx.state.mood.emoji)
+                ChickImage(mood: ctx.state.mood)
             } compactTrailing: {
                 Text("%\(Int(p(ctx.state) * 100))").foregroundStyle(.cyan)
             } minimal: {
-                Text(ctx.state.mood.emoji)
+                ChickImage(mood: ctx.state.mood)
             }
         }
     }

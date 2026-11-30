@@ -11,8 +11,8 @@ struct ContentView: View {
         NavigationStack {
             VStack(spacing: 28) {
                 Spacer()
-                Text(s.mood.emoji)
-                    .font(.system(size: 120))
+                ChickImage(mood: s.mood)
+                    .frame(width: 192, height: 192)
                     .id(s.mood)
                     .transition(.scale.combined(with: .opacity))
                 Text(message).font(.headline).foregroundStyle(.secondary)
@@ -28,6 +28,7 @@ struct ContentView: View {
                 }
                 Spacer()
             }
+            .animation(.spring, value: s.mood)
             .toolbar {
                 Button { showSettings = true } label: { Image(systemName: "gearshape") }
             }
